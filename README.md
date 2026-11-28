@@ -12,7 +12,7 @@ A high-performance, serverless personal developer portfolio and technical docume
 
 ## 🌟 Overview & Architecture
 
-This repository powers [vyscnktn.com](https://vyscnktn.com). Instead of relying on traditional virtual machine hosting (e.g., EC2 instances) which incurs maintenance overhead and idle server costs, this platform utilizes a **100% Serverless, Static-First Architecture**.
+This repository powers [vyscnktn.de](https://vyscnktn.de). Instead of relying on traditional virtual machine hosting (e.g., EC2 instances) which incurs maintenance overhead and idle server costs, this platform utilizes a **100% Serverless, Static-First Architecture**.
 
 ```mermaid
 flowchart LR
@@ -192,7 +192,7 @@ The deployment process is entirely hands-off once configured:
 **Veysi Can Keten**  
 *Computer Science Student | AI Architect & Cloud Explorer*
 
-- 🌐 **Website:** [vyscnktn.com](https://vyscnktn.com)
+- 🌐 **Website:** [vyscnktn.de](https://vyscnktn.de)
 - 🐙 **GitHub:** [@vyscnktn](https://github.com/vyscnktn)
 - 💼 **LinkedIn:** [Veysi Can Keten](https://linkedin.com/in/veysicanketen)
 - 📸 **Instagram:** [@can.yz.anlat](https://www.instagram.com/can.yz.anlat/)

@@ -9,7 +9,7 @@ export async function GET(context: { site: string }) {
   return rss({
     title: 'Veysi Can Keten | AI & Cloud Architecture Technical Guides',
     description: 'Technical guides and architectural blueprints for AI systems, cloud infrastructures, and open-source tooling.',
-    site: context.site || 'https://vyscnktn.com',
+    site: context.site || 'https://vyscnktn.de',
     items: enGuides.map(guide => ({
       title: guide.data.title,
       pubDate: guide.data.date,

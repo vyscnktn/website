@@ -14,11 +14,17 @@ export async function getStaticPaths() {
 }
 
 const { guide } = Astro.props;
+// Languages in which this guide exists (for hreflang + language toggle)
+const slug = getCleanSlug(guide.id);
+const availableLangs = (await getCollection('guides'))
+  .filter(g => getCleanSlug(g.id) === slug)
+  .map(g => g.data.lang);
 const { Content } = await render(guide);
 const t = useTranslations('en');
 ---
 
-<Layout 
+<Layout
+  availableLangs={availableLangs}
   lang="en"
   title={`${guide.data.title} | Veysi Can Keten`}
   description={guide.data.description}

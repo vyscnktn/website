@@ -3,9 +3,10 @@ import type { Lang } from '../i18n/ui';
 
 interface Props {
   currentLang?: Lang;
+  availableLangs?: Lang[];
 }
 
-const { currentLang = 'en' } = Astro.props;
+const { currentLang = 'en', availableLangs = ['en', 'de', 'tr'] } = Astro.props;
 const pathname = Astro.url.pathname;
 
 // Calculate clean path without language prefix (/de or /tr or /en)
@@ -29,9 +30,10 @@ if (!cleanPath.startsWith('/')) {
 }
 
 // Normalize trailing slash if needed (preserve clean path)
-const enUrl = cleanPath;
-const deUrl = cleanPath === '/' ? '/de' : `/de${cleanPath}`;
-const trUrl = cleanPath === '/' ? '/tr' : `/tr${cleanPath}`;
+// If this page doesn't exist in a language, link to that language's home page instead of a 404
+const enUrl = availableLangs.includes('en') ? cleanPath : '/';
+const deUrl = availableLangs.includes('de') ? (cleanPath === '/' ? '/de' : `/de${cleanPath}`) : '/de';
+const trUrl = availableLangs.includes('tr') ? (cleanPath === '/' ? '/tr' : `/tr${cleanPath}`) : '/tr';
 ---
 
 <div class="inline-flex items-center p-1 rounded-xl glass-card border border-slate-800 text-xs font-mono font-bold">

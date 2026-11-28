@@ -9,7 +9,7 @@ export async function GET(context: { site: string }) {
   return rss({
     title: 'Veysi Can Keten | Yapay Zeka & Bulut Mimarı Rehberleri',
     description: 'Yapay zeka sistemleri, bulut mimarileri ve açık kaynak yazılımlar üzerine teknik rehberler.',
-    site: context.site || 'https://vyscnktn.com',
+    site: context.site || 'https://vyscnktn.de',
     items: trGuides.map(guide => ({
       title: guide.data.title,
       pubDate: guide.data.date,

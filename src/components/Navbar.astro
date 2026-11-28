@@ -4,9 +4,10 @@ import { useTranslations, type Lang } from '../i18n/ui';
 
 interface Props {
   lang?: Lang;
+  availableLangs?: Lang[];
 }
 
-const { lang = 'en' } = Astro.props;
+const { lang = 'en', availableLangs = ['en', 'de', 'tr'] } = Astro.props;
 const t = useTranslations(lang);
 
 const homePath = lang === 'en' ? '/' : `/${lang}`;
@@ -50,7 +51,7 @@ const aboutHref = `${homePath}#about`;
         </div>
       </div>
 
-      <LanguageToggle currentLang={lang} />
+      <LanguageToggle currentLang={lang} availableLangs={availableLangs} />
 
       <!-- Mobile Menu Button -->
       <button 

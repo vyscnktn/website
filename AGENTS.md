@@ -3,7 +3,7 @@
 A personal portfolio and tech documentation hub for Veysi Can Keten focusing on AI architectures, cloud systems, and open-source projects.
 
 ## Tech Stack
-- **Framework:** Astro (v5)
+- **Framework:** Astro (v7)
 - **Styling:** Tailwind CSS (v4) with `@tailwindcss/vite`
 - **Content:** Astro Content Collections (MDX / Markdown)
 - **Language:** TypeScript / Astro
