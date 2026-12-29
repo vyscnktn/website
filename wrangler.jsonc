@@ -1,0 +1,8 @@
+{
+  // The site is static: Cloudflare only serves dist/. Without this file Cloudflare
+  // configures the project by itself on every deploy.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "website",
+  "compatibility_date": "2026-12-17",
+  "assets": { "directory": "./dist" }
+}
