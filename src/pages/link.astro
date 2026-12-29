@@ -1,0 +1,69 @@
+---
+// Link page for the social media bios: vyscnktn.de/link
+import { Image, getImage } from 'astro:assets';
+import Layout from '../layouts/Layout.astro';
+import profil from '../assets/profil.jpg';
+import { social, socialIcons } from '../data/social';
+
+// The series starts from zero, so this stays the right first video.
+const firstVideo = 'Wocslm3ebWM';
+const ogImage = await getImage({ src: profil, width: 800, format: 'jpg' });
+
+const links = [
+  { key: 'youtube', title: 'YouTube', note: 'Uzun anlatımlar, baştan sona', href: `${social.youtube}?sub_confirmation=1` },
+  { key: 'instagram', title: 'Instagram', note: '@can.yz.anlat', href: social.instagram },
+  { key: 'tiktok', title: 'TikTok', note: '@can.yapay.zeka', href: social.tiktok },
+] as const;
+---
+
+<Layout
+  lang="tr"
+  bare
+  title="Can | Yapay Zeka: tüm bağlantılar"
+  description="Yapay zekâyı sıfırdan, sade bir dille anlatıyorum. YouTube, Instagram, TikTok ve yazılarım burada."
+  image={ogImage.src}
+>
+  <div class="max-w-md mx-auto px-5 py-10">
+    <header class="text-center">
+      <Image src={profil} alt="Can" width={192} height={192} fit="cover" position="top" loading="eager" class="w-24 h-24 mx-auto rounded-full object-cover object-top border-2 border-emerald-400" />
+      <h1 class="mt-4 text-2xl font-extrabold">Can | Yapay Zeka</h1>
+      <p class="mt-2 text-slate-300">Yapay zekâyı sıfırdan, sade bir dille anlatıyorum.</p>
+    </header>
+
+    <a href={`https://www.youtube.com/watch?v=${firstVideo}`} class="mt-8 block overflow-hidden rounded-2xl border border-emerald-500/40 bg-slate-900 hover:border-emerald-400 transition-colors">
+      <img src={`https://i.ytimg.com/vi/${firstVideo}/hqdefault.jpg`} alt="" width="480" height="270" class="w-full aspect-video object-cover" />
+      <span class="block p-4">
+        <span class="block text-sm font-semibold text-emerald-400">Buradan başla</span>
+        <span class="block mt-1 font-bold">Yapay zekâ nedir? Matruşka gibi açarak öğrenelim</span>
+      </span>
+    </a>
+
+    <ul class="mt-4 space-y-3">
+      {links.map(({ key, title, note, href }) => (
+        <li>
+          <a href={href} class="flex items-center gap-4 rounded-2xl border border-slate-700 bg-slate-900 p-4 hover:border-emerald-400 transition-colors">
+            <svg class="w-6 h-6 shrink-0 text-emerald-400" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d={socialIcons[key]} /></svg>
+            <span>
+              <span class="block font-bold">{title}</span>
+              <span class="block text-sm text-slate-400">{note}</span>
+            </span>
+          </a>
+        </li>
+      ))}
+      <li>
+        <a href="/tr/" class="flex items-center gap-4 rounded-2xl border border-slate-700 bg-slate-900 p-4 hover:border-emerald-400 transition-colors">
+          <svg class="w-6 h-6 shrink-0 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5" /></svg>
+          <span>
+            <span class="block font-bold">Yazılarım ve projelerim</span>
+            <span class="block text-sm text-slate-400">vyscnktn.de</span>
+          </span>
+        </a>
+      </li>
+    </ul>
+
+    <p class="mt-8 flex justify-center gap-6 text-sm text-slate-400">
+      <a href={social.linkedin} class="py-2 hover:text-emerald-400">LinkedIn</a>
+      <a href={social.github} class="py-2 hover:text-emerald-400">GitHub</a>
+    </p>
+  </div>
+</Layout>

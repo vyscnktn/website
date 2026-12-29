@@ -53,3 +53,7 @@ Ortaya çıkan test sonuçları şöyle:
 Aynı VRAM'i harcayarak, döngü katmanlarının uzmanları normal katmanlara göre yaklaşık üç kat daha fazla kazandırıyor, çünkü her tokende üç kez çalışıyorlar.
 
 Sonuçta tablo net: Zamanın, sabrın ve hevesin varsa kendi yapay zeka sunucunu çalıştırmaya değer. Donanım hype'ından uzak durmanı ve sürdürülebilir kalmanı tavsiye ederim.
+
+---
+
+*Not: Bu yazıyı aslında [Almanca](/de/guides/lokale-llms-fluch-oder-segen/) yazdım. Türkçe versiyonu yapay zeka ile çevrildi, ben de üzerinden geçip ufak düzeltmeler yaptım. Bu yüzden yer yer küçük hatalar ya da doğal durmayan ifadeler olabilir, şimdiden kusura bakmayın.*

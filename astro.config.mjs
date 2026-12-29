@@ -18,6 +18,7 @@ export default defineConfig({
   ],
 
   redirects: {
+    '/links': '/link',
     '/en': '/',
     '/en/guides/[id]': '/guides/[id]',
     '/en/rss.xml': '/rss.xml',
